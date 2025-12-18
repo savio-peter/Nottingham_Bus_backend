@@ -33,10 +33,17 @@ class entry_credentials:
                 server = smtplib.SMTP("smtp.gmail.com",587)               #creates a connection with the Gmail server
                 server.starttls()                                         #Helps in data encryption with the help of TLS
                 server.login("omg601977@gmail.com","bxvu nbwh rlwj qxle") #Its 16digit app password created from senders email
-                server.send_message(msg)                                     #actually sends the email
+                server.send_message(msg)                                    #actually sends the email
 
                 server.quit()                                             #Exit the server connection manually      
                 print("Email sent succesfully!")
 
             except:
                 print("something went wrong")
+
+
+#creating a dummy mail just to check this use case
+if __name__ == "__main__":
+    user = entry_credentials()  
+    user.register()              # ask for name, email, and generate code
+    user.sent_email()            # send the email
