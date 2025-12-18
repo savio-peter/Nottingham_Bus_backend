@@ -34,7 +34,6 @@ class entry_credentials:
                 server.starttls()                                         #Helps in data encryption with the help of TLS
                 server.login("omg601977@gmail.com","bxvu nbwh rlwj qxle") #Its 16digit app password created from senders email
                 server.send_message(msg)                                     #actually sends the email
-
                 server.quit()                                             #Exit the server connection manually      
                 print("Email sent succesfully!")
 
