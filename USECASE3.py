@@ -1,6 +1,6 @@
 #use case 3
 #reading and displaying ticket for the user in a readable form.
-
+"""
 import csv
 
 FILE_PATH = "mobile_products_cleaned_v2.csv"
@@ -14,19 +14,22 @@ def access_csv():
     except FileNotFoundError:
         print("ERROR: csv file not found.:") 
         return[]
+"""
+class Ticket:
+    def __init__(self,row : dict):         #makes the ticket into readable form 
 
-def readable_ticket(ticket):            #makes the ticket into readable form 
-    ticket["price"]=int(ticket["topup_price_in_pence"])/100
-    ticket["name"]= ticket["topup_title"]
-    ticket["description"]= ticket["topup_description"]
-    ticket["category"]= ticket["category_title"]
-    ticket["passenger_class"]= ticket["topup_passenger_class_name"]
-    ticket["duration"] = (ticket["topup_entitlement_value"])
-    ticket["ticket_type"]= ticket["topup_entitlement_type"]
-    ticket["people_covered"]= (ticket["topup_entitlement_quantity"])
-    ticket["duration_unit"]=ticket["topup_entitlement_unit"]
-    return ticket 
-
+        self.raw = row                     #keeping original data for later on
+        
+        self.price=int(row["topup_price_in_pence"])/100
+        self.name= row["topup_title"]
+        self.description= row["topup_description"]
+        self.category= row["category_title"]
+        self.passenger_class = row["topup_passenger_class_name"]
+        self.duration = row["topup_entitlement_value"]
+        self.ticket_type = row["topup_entitlement_type"]
+        self.people_covered = row["topup_entitlement_quantity"]
+        self.duration_unit=row["topup_entitlement_unit"]
+        
 
 def grouping_category(tickets):             # grouping by category
     categories = {}
