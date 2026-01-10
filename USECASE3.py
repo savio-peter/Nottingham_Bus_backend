@@ -14,7 +14,7 @@ class LoadingTicket:
         try:
             with open(FILE_PATH, newline="", encoding="utf-8") as file:
                 reader = csv.DictReader(file)
-                return list(reader)
+                return [Ticket(row) for row in reader]
         
         except FileNotFoundError:
             print("ERROR: csv file not found.:") 
