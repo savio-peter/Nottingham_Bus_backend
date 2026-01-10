@@ -1,20 +1,25 @@
 #use case 3
 #reading and displaying ticket for the user in a readable form.
-"""
+
 import csv
 
 FILE_PATH = "mobile_products_cleaned_v2.csv"
 
-def access_csv():
-    try:
-        with open(FILE_PATH, newline="", encoding="utf-8") as file:
-            reader = csv.DictReader(file)
-            return list(reader)
-    
-    except FileNotFoundError:
-        print("ERROR: csv file not found.:") 
-        return[]
-"""
+class LoadingTicket:
+    def __init__(self,FILE_PATH):
+        self.FILE_PATH=FILE_PATH
+
+
+    def access_csv():
+        try:
+            with open(FILE_PATH, newline="", encoding="utf-8") as file:
+                reader = csv.DictReader(file)
+                return list(reader)
+        
+        except FileNotFoundError:
+            print("ERROR: csv file not found.:") 
+            return[]
+
 class Ticket:
     def __init__(self,row : dict):         #makes the ticket into readable form 
 
