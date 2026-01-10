@@ -10,9 +10,9 @@ class LoadingTicket:
         self.FILE_PATH=FILE_PATH
 
 
-    def access_csv():
+    def access_csv(self):
         try:
-            with open(FILE_PATH, newline="", encoding="utf-8") as file:
+            with open(self.FILE_PATH, newline="", encoding="utf-8") as file:
                 reader = csv.DictReader(file)
                 return [Ticket(row) for row in reader]
         
@@ -21,9 +21,9 @@ class LoadingTicket:
             return[]
 
 class Ticket:
-    def __init__(self,row : dict):         #makes the ticket into readable form 
+    def __init__(self,row : dict):                          #makes the ticket into readable form 
 
-        self.raw = row                     #keeping original data for later on
+        self.raw = row                                      #keeping original data for later on
         
         self.price=int(row["topup_price_in_pence"])/100
         self.name= row["topup_title"]
@@ -36,20 +36,23 @@ class Ticket:
         self.duration_unit=row["topup_entitlement_unit"]
         
 
-def grouping_category(tickets):             # grouping by category
-    categories = {}
-    for ticket in tickets:                  # looping through tickets
-        category = ticket["category"]       
-        if category not in categories:
-            categories[category] = []       # creating a new key for categories dict
-        categories[category].append(ticket)
-    return categories
+class ManagingTicket:
+    def __init__(self,tickets):
+        self.tickets = tickets
+        self.categories = {}
 
 
-def sorting_inside_category(categories):
-    for category in categories:                #USED freecodecamp.org  TO FIGURE OUT SORTING
-        categories[category] = sorted(categories[category] , key = lambda ticket: ticket["price"])
-    return categories
+    def grouping_category(self):                            # grouping by category
+        for ticket in self.tickets:                         # looping through tickets      
+            if ticket.category not in self.categories:
+                self.categories[ticket.category] = []       # creating a new key for categories dict
+            self.categories[ticket.category].append(ticket)
+
+
+    def sorting_inside_category(self):
+        for category in self.categories:                    #USED freecodecamp.org  TO FIGURE OUT SORTING
+            self.categories[category] = sorted(self.categories[category] , key = lambda ticket: ticket.price)
+
 
 
 
