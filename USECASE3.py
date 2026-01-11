@@ -1,5 +1,5 @@
 #use case 3
-#reading and displaying ticket for the user in a readable form.
+#reading and displaying ticket for the user in a readable form and saving the purschase details in a file.
 
 import csv
 
@@ -23,7 +23,7 @@ class LoadingTicket:
 
     def save_csv(self,tickets):
 
-        header = tickets[0].raw.key()
+        header = list(tickets[0].raw.keys())
         
         with open(self.FILE_PATH, 'w' , newline="", encoding="utf-8")as file:
             writer = csv.DictWriter(file, fieldnames = header)                #used www.geeksforgeeks.org for writing back
