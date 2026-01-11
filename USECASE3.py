@@ -45,7 +45,7 @@ class ManagingTicket:
     def grouping_category(self):                            # grouping by category
         for ticket in self.tickets:                         # looping through tickets      
             if ticket.category not in self.categories:
-                self.categories[ticket.category] = []       # creating a new key for categories dict
+                self.categories[ticket.category] = []       # create an empty list for this category
             self.categories[ticket.category].append(ticket)
 
 
@@ -54,35 +54,38 @@ class ManagingTicket:
             self.categories[category] = sorted(self.categories[category] , key = lambda ticket: ticket.price)
 
 
+class TicketOutput:
+        def __init__(self,output):
+            self.output = output
 
 
-def choose_category(categories):
+        def choose_category(self):
 
-    
-    print("========|  TICKET LIST |========")
-    print("pick your ticket category ")
-    try:
-        category_list = list(categories.keys())                    #listing down the different-
-        for i,category in enumerate(categories.keys(), start=1):   #categories and numbering it-
-            print(f" {i}.   {category}")                          #for easy selection
+            
+            print("========|  TICKET LIST |========")
+            print("pick your ticket category ")
+            try:
+                category_list = list(self.output.categories.keys())                    #listing down the different-
+                for i,category in enumerate(self.output.categories.keys(), start=1):   #categories and numbering it-
+                    print(f" {i}.   {category}")                          #for easy selection
 
-        choice = int(input("Enter your category number:  "))
-        return category_list[choice-1]
-    except:
-        print("invlaid choice")
+                choice = int(input("Enter your category number:  "))
+                return category_list[choice-1]
+            except:
+                print("invlaid choice")
 
 
-def displaying_ticket_bit(categories,selected_category):
-    item = categories[selected_category]                               # menu system
+        def displaying_ticket_bit(self,category):
+            tickets = self.output.categories[category]                        # menu system
 
-    print(f"=======| {selected_category}|========")
-    for i , ticket in enumerate(item , start = 1):
-        print(f' {i}. {ticket["name"]} -->   £{ticket["price"]}')
-        print(f'      description                         : {ticket["description"]}')
-        print(f'      passenger class                     : {ticket["passenger_class"]}')
-        print(f'      duration ticket last once activated : {ticket["duration"]}{ticket["duration_unit"]}')
-        print(f'      flexible/fixed                      : {ticket["ticket_type"]}')
-        print(f'      Number of passengers                : {ticket["topup_entitlement_quantity"]}')
+            print(f"=======| {category}|========")
+            for i , ticket in enumerate(tickets , start = 1):
+                print(f' {i}. {self.name} -->   £{self.price}')
+                print(f'      description                         : {self.description}')
+                print(f'      passenger class                     : {self.passenger_class}')
+                print(f'      duration ticket last once activated : {self.duration}{self.duration_unit}')
+                print(f'      flexible/fixed                      : {self.ticket_type}')
+                print(f'      Number of passengers                : {self.topup_entitlement_quantity}')
 
 
 
