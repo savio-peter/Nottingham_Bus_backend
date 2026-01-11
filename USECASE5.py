@@ -72,17 +72,18 @@ class Checkout:
         if not basket:
             print("no ticket purchased")
             return
-        
+            
         print("===== CHECKOUT SUMMARY =====")
 
         total_cost=0
         for ticket,quantity in basket:
             cost = ticket.price*quantity
             total_cost += cost
-                         
+            self.history.saving_purchase(ticket,quantity)  # saves each line in the summary        
+           
+            print(f"{ticket.name} ---{ticket.price}*{quantity} -- £{cost}")
 
-            self.history.saving_purchase(ticket,quantity)
-
+        print("**************************************")
         print("YOUR PURCHASE IS SUCCESSFULLY COMPLETED")
         print(f"Total amount £{total_cost}")
 
