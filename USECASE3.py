@@ -36,6 +36,13 @@ class Ticket:
         self.duration_unit=row["topup_entitlement_unit"]
         
 
+
+    def to_dict(self):
+        self.raw["topup_price_in_pence"] = int(self.price*100)   # this line helps to write back to dict when doing usecase 4 (admin mode)
+        return self.raw
+
+
+
 class ManagingTicket:
     def __init__(self,tickets):
         self.tickets = tickets
