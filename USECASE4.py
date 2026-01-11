@@ -4,7 +4,7 @@ class AdminMode():
     
 
     def __init__(self,manager,loader):
-        self.manger = manager
+        self.manager = manager
         self.loader = loader
 
     
@@ -16,10 +16,17 @@ class AdminMode():
 
     def EditTicket(self):
         try: 
-            self.manger.tickets()
+            self.manger.tickets
             choice = int(input("Select the ticket number to edit:  "))
             new_price = float(input("Enter your new price '£' :"))
 
-            self.manager.ticket[choice-1].price = new_price
+            self.manager.tickets[choice-1].price = new_price
             self.manager.sorting_inside_category()
-            
+            self.loader.save_csv(self.manager.tickets)
+
+            print("price updated and saved successfully.")
+
+        except(ValueError,IndexError):
+            print("INVALID INPUT")
+
+    
