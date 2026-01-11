@@ -8,25 +8,63 @@ class AdminMode():
         self.loader = loader
 
     
-    def Display_All_Ticket(self):
-        print("========| ALL TICKETS |=======")
-        for i , ticket in enumerate(self.manager.tickets , start=1):
-            print(f"{i}.   {ticket.name}  ->  {ticket.price}")
+    def ChooseCategory(self):
+
+        print("========| ADMIN : select the category |=======")
+
+        categories = list(self.manager.categories.keys())
+
+        for i , category in enumerate(categories , start=1):
+            print(f"{i}.   {category} ")
+
+        try:
+            pick = int(input("Select you category index : "))
+            return categories[pick-1]
+        
+        except(ValueError,IndexError):
+            print("INVALID INPUT")
+            return None
 
 
-    def EditTicket(self):
+    def PickTicket(self,category):
+        print(f"===== SELECT THE TICKET =====")
+
+        tickets = self.manager.categories[category]
+
+        for i , ticket in enumerate(tickets, start =1 ):
+            print(f"{i}.  {ticket.name} ---> {ticket.price}")
+
         try: 
-            self.manger.tickets
-            choice = int(input("Select the ticket number to edit:  "))
-            new_price = float(input("Enter your new price '£' :"))
+            pick = int(input("Select ticket to edit : "))
+            return tickets[pick-1]
+        
+        except(ValueError,IndexError):
+            print("INVALID INPUT")
+            return None
+    def EditTicket(self):
+        
+        category = self.ChooseCategory()  # selected category
+        if not category:
+            return 
+        
+        ticket = self.PickTicket(category) # selected price
+        if not ticket:
+            return
 
-            self.manager.tickets[choice-1].price = new_price
+        print(f" Selected Ticket for editing: {ticket.name}")
+        print(f"Current price : {ticket.price}")
+
+        try:
+            new_price = float(input("Enter your new price '£' :"))
+            ticket.price = new_price
+
+            
             self.manager.sorting_inside_category()
             self.loader.save_csv(self.manager.tickets)
 
             print("price updated and saved successfully.")
 
-        except(ValueError,IndexError):
+        except ValueError:
             print("INVALID INPUT")
 
     
