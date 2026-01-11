@@ -80,12 +80,12 @@ class TicketOutput:
 
             print(f"=======| {category}|========")
             for i , ticket in enumerate(tickets , start = 1):
-                print(f' {i}. {self.name} -->   £{self.price}')
-                print(f'      description                         : {self.description}')
-                print(f'      passenger class                     : {self.passenger_class}')
-                print(f'      duration ticket last once activated : {self.duration}{self.duration_unit}')
-                print(f'      flexible/fixed                      : {self.ticket_type}')
-                print(f'      Number of passengers                : {self.topup_entitlement_quantity}')
+                print(f' {i}. {ticket.name} -->   £{ticket.price}')
+                print(f'      description                         : {ticket.description}')
+                print(f'      passenger class                     : {ticket.passenger_class}')
+                print(f'      duration ticket last once activated : {ticket.duration}{ticket.duration_unit}')
+                print(f'      flexible/fixed                      : {ticket.ticket_type}')
+                print(f'      Number of passengers                : {ticket.people_covered}')
 
 
 
