@@ -19,6 +19,20 @@ class LoadingTicket:
         except FileNotFoundError:
             print("ERROR: csv file not found.:") 
             return[]
+        
+
+    def save_csv(self,tickets):
+
+        header = tickets[0].raw.key()
+        
+        with open(self.FILE_PATH, 'w' , newline="", encoding="utf-8")as file:
+            writer = csv.DictWriter(file, fieldnames = header)                #used www.geeksforgeeks.org for writing back
+            writer.writeheader()
+            for ticket in tickets:
+                writer.writerow(ticket.to_dict())
+
+
+
 
 class Ticket:
     def __init__(self,row : dict):                          #makes the ticket into readable form 
