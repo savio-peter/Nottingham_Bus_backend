@@ -37,6 +37,13 @@ class entry_credentials:
                 server.send_message(msg)                                     #actually sends the email
                 server.quit()                                             #Exit the server connection manually      
                 print("Email sent succesfully!")
-
+                response = int(input("Enter the ONE TIME PASSWORD : "))
             except:
                 print("something went wrong")
+
+            if self.code == response:
+                print("you have logged in sucessfully")
+
+            else:
+                 print("ACCESS DENIED")
+        
