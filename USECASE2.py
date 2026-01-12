@@ -27,7 +27,7 @@ class entry_credentials:
             msg["Subject"]="Your Verification Code"
             msg["From"]="omg601977@gmail.com"
             msg["To"]=self.email
-            msg.set_content(f"Hello {self.first_name}, your verification code{self.code}")
+            msg.set_content(f"Hello {self.first_name}, your verification code : {self.code}")
 
             try:
                 #Used docs.python.org to learn how to send email 
@@ -37,7 +37,7 @@ class entry_credentials:
                 server.send_message(msg)                                     #actually sends the email
                 server.quit()                                             #Exit the server connection manually      
                 print("Email sent succesfully!")
-                response = int(input("Enter the ONE TIME PASSWORD : "))
+                response = str(input("Enter the ONE TIME PASSWORD : "))
             except:
                 print("something went wrong")
 
@@ -45,5 +45,5 @@ class entry_credentials:
                 print("you have logged in sucessfully")
 
             else:
-                 print("ACCESS DENIED")
+                  print("ACCESS DENIED")
         
