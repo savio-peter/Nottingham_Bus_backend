@@ -1,3 +1,4 @@
+
 #use case 3
 #reading and displaying ticket for the user in a readable form and saving the purschase details in a file.
 
@@ -110,15 +111,3 @@ class TicketOutput:
 
 
 
-
-
-
-
-
-
-
-     
-    
-
-
-        

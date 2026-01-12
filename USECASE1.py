@@ -22,4 +22,3 @@ class AdminLogin:
             print("Wrong credentials")
             return False
     
-
