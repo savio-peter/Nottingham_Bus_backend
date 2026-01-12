@@ -10,8 +10,8 @@ class AdminLogin:
 
 
     def login(self):
-        input_username = input("username")
-        input_password = getpass("password") # this masks the password adding extra protection
+        input_username = input("username  : ")
+        input_password = getpass("password  : ") # this masks the password adding extra protection
 
 
 
